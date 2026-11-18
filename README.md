@@ -40,12 +40,12 @@ The objective is simple: Move beyond writing code and learn to engineer applicat
 
 <div align="center">
 
-TECHNOLOGY	ROLE
- Python	Backend Programming
- Django	Backend Web Framework
- HTML5	Web Structure
-DTL	Dynamic Template Rendering
- Git	Version Control
+TECHNOLOGY	ROLE:<br>
+ Python	Backend Programming<br>
+ Django	Backend Web Framework<br>
+ HTML5	Web Structure<br>
+DTL	Dynamic Template Rendering<br>
+ Git	Version Control<br>
  GitHub	Code Management
 
 </div>
@@ -57,21 +57,21 @@ DTL	Dynamic Template Rendering
 The repository contains multiple independent Django practice projects, organized as I progress through different stages of learning.
 
 DjangoProject/
-│
+│<br>
 ├── Django2/
 │   └── oneproject/
-│
-├── firstProject/
-├── thirdProject/
-├── fourthproject/
-├── fifthproject/
-├── sixthproject/
-├── seventhproject/
-├── eightproject/
-├── ninthproject/
-├── Tenthproject/
-├── eleventhproject/
-│
+│<br>
+├── firstProject/<br>
+├── thirdProject/<br>
+├── fourthproject/<br>
+├── fifthproject/<br>
+├── sixthproject/<br>
+├── seventhproject/<br>
+├── eightproject/<br>
+├── ninthproject/<br>
+├── Tenthproject/<br>
+├── eleventhproject/<br>
+│-More coming ...<br>
 └── README.md
 
 Development philosophy: Each project is an opportunity to understand a concept, experiment with implementation, and improve backend development skills.
