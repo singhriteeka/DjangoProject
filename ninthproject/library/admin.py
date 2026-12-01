@@ -1,9 +1,9 @@
 from django.contrib import admin
-from .models import Book
+from .models import dress
 
 # Register your models here.
-@admin.register(Book)
-class BookAdmin(admin.ModelAdmin):
-    list_display=['id','title','author','publication_date','price','author_mail','author_phone']
+@admin.register(dress)
+class dressAdmin(admin.ModelAdmin):
+    list_display=('name','color','date_of_prepare','email','phone')
 
 

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Home Page</title>
+    </head>
+    <body>
+        <h1 style="text-align: center;">This is the Delete page of one project</h1>
+        <table border='1'cellpadding="10" cellspacing="0"
+           style="margin: auto;">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>NAME</th>
+                    <th>COST</th>
+                    <th>PHONE</th>
+                    <th>RATING</th>
+                    <th>EMAIL</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for dr in Dress %}
+                    <tr>
+                        <td>{{ dr.id }}</td>
+                        <td>{{ dr.name }}</td>
+                        <td>{{ dr.cost }}</td>
+                        <td>{{ dr.phone }}</td>
+                        <td>{{ dr.rating }}</td>
+                        <td>{{ dr.email }}</td>
+                        <td><a href="{% url 'delete' dr.id %}">Delete</a></td>
+                    </tr>
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="5">Data deleted !</td>
+                    </tr>
+                    {% endfor %}
+                </tr>
+            </tbody>
+    </table>
+
+    </body>
+</html>

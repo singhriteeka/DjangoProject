@@ -1,0 +1,522 @@
+{% comment %} <!DOCTYPE html>
+<html>
+    <head>
+        <title>Home Page</title>
+    </head>
+    <body>
+        <h1 style="text-align: center;">This is the home page of one project</h1>
+        <h1>Form Project</h1>
+        <form method='POST'>
+            {{ form.as_p }}
+            {{ form }}
+            {% csrf_token %}
+            <button type="submit">Submit{% csrf_token %}</button>
+        </form>
+    </body>
+</html> {% endcomment %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrangeForm | Student Registration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --orange: #F15A24;
+        --orange-dark: #D94312;
+        --orange-light: #FFF0E9;
+        --black: #202020;
+        --gray: #777777;
+        --border: #EAE7E3;
+        --background: #FAF9F6;
+        --white: #FFFFFF;
+    }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'DM Sans', sans-serif;
+        background: var(--background);
+        color: var(--black);
+        min-height: 100vh;
+    }
+    /* Navigation */
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 24px 8%;
+        background: var(--white);
+        border-bottom: 1px solid var(--border);
+    }
+    .logo {
+        font-family: 'Manrope', sans-serif;
+        font-size: 23px;
+        font-weight: 800;
+        letter-spacing: -1px;
+    }
+    .logo span {
+        color: var(--orange);
+    }
+    .nav-right {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        color: var(--gray);
+    }
+    .nav-dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background: #27AE60;
+        border-radius: 50%;
+        margin-right: 7px;
+    }
+    /* Main Layout */
+    .main {
+        max-width: 1200px;
+        margin: auto;
+        padding: 75px 30px;
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 65px;
+        align-items: start;
+    }
+    /* Left Side */
+    .left-panel {
+        position: sticky;
+        top: 40px;
+        padding-top: 20px;
+    }
+    .eyebrow {
+        color: var(--orange);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 3px;
+        margin-bottom: 25px;
+    }
+    .left-panel h1 {
+        font-family: 'Manrope', sans-serif;
+        font-size: clamp(42px, 5vw, 65px);
+        line-height: 1.12;
+        letter-spacing: -3px;
+        font-weight: 800;
+        margin-bottom: 25px;
+    }
+    .left-panel h1 span {
+        color: var(--orange);
+    }
+    .description {
+        color: var(--gray);
+        font-size: 15px;
+        line-height: 1.9;
+        max-width: 390px;
+        margin-bottom: 40px;
+    }
+    /* Decorative Orange Box */
+    .highlight-box {
+        background: var(--orange);
+        color: white;
+        padding: 28px;
+        border-radius: 4px 25px 4px 25px;
+        max-width: 340px;
+        position: relative;
+        overflow: hidden;
+    }
+    .highlight-box::after {
+        content: "✳";
+        position: absolute;
+        right: 12px;
+        bottom: -40px;
+        font-size: 140px;
+        opacity: 0.12;
+    }
+    .highlight-box small {
+        font-size: 10px;
+        letter-spacing: 2px;
+        font-weight: 700;
+    }
+    .highlight-box h3 {
+        font-family: 'Manrope', sans-serif;
+        font-size: 22px;
+        margin-top: 12px;
+        position: relative;
+        z-index: 1;
+    }
+    .highlight-box p {
+        font-size: 12px;
+        margin-top: 8px;
+        opacity: 0.9;
+        line-height: 1.7;
+        position: relative;
+        z-index: 1;
+    }
+    .vertical-text {
+        margin-top: 55px;
+        font-size: 10px;
+        color: #AAAAAA;
+        letter-spacing: 3px;
+        font-weight: 700;
+    }
+    /* Right Form Card */
+    .form-card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 42px;
+        box-shadow: 0 15px 50px rgba(32, 32, 32, 0.045);
+    }
+    .card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 25px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 30px;
+    }
+    .card-top h2 {
+        font-family: 'Manrope', sans-serif;
+        font-size: 23px;
+        font-weight: 800;
+    }
+    .step {
+        background: var(--orange-light);
+        color: var(--orange);
+        padding: 9px 14px;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        border-radius: 30px;
+    }
+    .form-intro {
+        color: var(--gray);
+        font-size: 13px;
+        margin-bottom: 30px;
+        line-height: 1.7;
+    }
+    /* Django Form Styling */
+    form p {
+        margin-bottom: 23px;
+    }
+    form p > label {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 9px;
+        color: #363636;
+    }
+    form input:not([type="checkbox"]),
+    form select,
+    form textarea {
+        width: 100%;
+        min-height: 49px;
+        padding: 13px 15px;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        background: #FCFBF9;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 13px;
+        color: var(--black);
+        outline: none;
+        transition: 0.25s ease;
+    }
+    form input:focus,
+    form select:focus,
+    form textarea:focus {
+        background: white;
+        border-color: var(--orange);
+        box-shadow: 0 0 0 4px rgba(241, 90, 36, 0.09);
+    }
+    form input::placeholder {
+        color: #B4B0AA;
+    }
+    form select option {
+        background: white;
+        color: var(--black);
+    }
+    /* Date and Time */
+    form input[type="date"],
+    form input[type="time"],
+    form input[type="datetime-local"] {
+        cursor: pointer;
+    }
+    /* Multiple Choice */
+    form ul {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    form ul li {
+        background: #FCFBF9;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        padding: 13px;
+        transition: 0.25s ease;
+    }
+    form ul li:hover {
+        background: var(--orange-light);
+        border-color: var(--orange);
+    }
+    form ul li label {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0;
+        font-size: 12px;
+        cursor: pointer;
+    }
+    form input[type="checkbox"] {
+        width: 17px;
+        height: 17px;
+        accent-color: var(--orange);
+        cursor: pointer;
+    }
+    /* Boolean Checkbox */
+    form p:has(> input[type="checkbox"]) {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+    form p:has(> input[type="checkbox"]) label {
+        margin: 0;
+    }
+    /* Django Error Messages */
+    .errorlist {
+        color: #D92D20;
+        font-size: 12px;
+        margin: 8px 0 0 18px;
+    }
+    .helptext {
+        display: block;
+        color: var(--gray);
+        font-size: 11px;
+        margin-top: 7px;
+    }
+    /* Submit Button */
+    .submit-btn {
+        width: 100%;
+        min-height: 55px;
+        background: var(--orange);
+        color: white;
+        border: none;
+        border-radius: 9px;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        cursor: pointer;
+        margin-top: 10px;
+        transition: 0.3s ease;
+    }
+    .submit-btn:hover {
+        background: var(--orange-dark);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(241, 90, 36, 0.2);
+    }
+    .submit-btn:active {
+        transform: scale(0.98);
+    }
+    /* Bottom Note */
+    .form-note {
+        margin-top: 22px;
+        text-align: center;
+        color: #999999;
+        font-size: 11px;
+        line-height: 1.7;
+    }
+    /* Footer */
+    footer {
+        border-top: 1px solid var(--border);
+        background: white;
+        padding: 23px 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        color: var(--gray);
+    }
+    footer strong {
+        color: var(--orange);
+    }
+    /* Make all input fields and dropdowns equal in size */
+
+form input:not([type="checkbox"]),
+form select,
+form textarea {
+    width: 100%;
+    height: 49px;
+    min-height: 49px;
+    padding: 13px 15px;
+    box-sizing: border-box;
+
+    border: 1px solid #EAE7E3;
+    border-radius: 9px;
+
+    background-color: #FCFBF9;
+    color: #202020;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+    /* Consistent dropdown appearance */
+
+    form select {
+        appearance: none;
+        -webkit-appearance: none;
+
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23F15A24' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+        background-repeat: no-repeat;
+        background-position: right 15px center;
+
+        padding-right: 40px;
+        cursor: pointer;
+    }
+
+    /* Focus effect */
+
+    form input:focus,
+    form select:focus,
+    form textarea:focus {
+        border-color: #F15A24;
+        background-color: #FFFFFF;
+        box-shadow: 0 0 0 4px rgba(241, 90, 36, 0.09);
+    }
+    /* Responsive */
+    @media(max-width: 850px) {
+        .main {
+            grid-template-columns: 1fr;
+            gap: 40px;
+            padding: 45px 20px;
+        }
+        .left-panel {
+            position: static;
+        }
+        .highlight-box {
+            max-width: 100%;
+        }
+        .vertical-text {
+            display: none;
+        }
+    }
+    @media(max-width: 550px) {
+        .navbar {
+            padding: 20px;
+        }
+        .nav-right {
+            font-size: 9px;
+        }
+        .main {
+            padding: 35px 15px;
+        }
+        .left-panel h1 {
+            font-size: 43px;
+        }
+        .form-card {
+            padding: 24px 18px;
+        }
+        .card-top h2 {
+            font-size: 19px;
+        }
+        form ul {
+            grid-template-columns: 1fr;
+        }
+        footer {
+            flex-direction: column;
+            gap: 10px;
+            text-align: center;
+        }
+    }
+</style>
+</head>
+<body>
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="logo">
+        ORANGE<span>FORM.</span>
+    </div>
+    <div class="nav-right">
+        <span class="nav-dot"></span>
+        DJANGO POWERED
+    </div>
+</nav>
+<!-- Main Content -->
+<main class="main">
+    <!-- Left Panel -->
+    <section class="left-panel">
+        <div class="eyebrow">
+            ✳ YOUR NEXT CHAPTER STARTS HERE
+        </div>
+        <h1>
+            Build your
+            <span>future.</span>
+            Start here.
+        </h1>
+        <p class="description">
+            Great opportunities begin with a single step.
+            Complete your registration and take the first step
+            towards something extraordinary.
+        </p>
+        <div class="highlight-box">
+            <small>THE REGISTRATION STUDIO</small>
+            <h3>Simple. Smart. Seamless.</h3>
+            <p>
+                A modern registration experience designed
+                with precision and powered by Django.
+            </p>
+        </div>
+        <div class="vertical-text">
+            DESIGNED TO MAKE AN IMPRESSION — 2026
+        </div>
+    </section>
+    <!-- Right Form -->
+    <section class="form-card">
+        <div class="card-top">
+            <h2>Registration Form</h2>
+            <div class="step">
+                FORM 01 / 01
+            </div>
+        </div>
+        <p class="form-intro">
+            Please enter your information carefully.
+            Fields marked as required must be completed.
+        </p>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {{ form.as_p }}
+            <button type="submit" class="submit-btn">
+                SUBMIT YOUR DETAILS &nbsp; →
+            </button>
+        </form>
+        <div class="form-note">
+            Your information is processed through Django Form validation.
+            <br>
+            Please check your details before submitting.
+        </div>
+    </section>
+</main>
+<!-- Footer -->
+<footer>
+    <div>
+        © 2026 <strong>ORANGEFORM(Practice Django Form).</strong> All rights reserved.
+    </div>
+    <div>
+        Crafted with precision & passion.
+        <strong>Made BY Riteeka Singh<strong>
+    </div>
+</footer>
+</body>
+</html>

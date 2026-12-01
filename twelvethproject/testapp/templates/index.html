@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Index Page</title>
+    </head>
+    <body>
+        <h1 style="text-align: center;">This is the index page of project</h1>
+            <h1>Student Details</h1>
+
+        {% for student in student_list %}
+            <p>ID: {{ student.id }}</p>
+            <p>Name: {{ student.name }}</p>
+            <p>Address: {{ student.address }}</p>
+            <p>Branch: {{ student.branch }}</p>
+            <p>Email: {{ student.email }}</p>
+            <p>Phone: {{ student.phone }}</p>
+            <p>DOB: {{ student.dob }}</p>
+
+            <hr>
+
+        {% empty %}
+
+            <h3>No student records found!</h3>
+
+        {% endfor %}
+
+    </body>
+</html>
