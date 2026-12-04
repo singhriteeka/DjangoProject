@@ -1,0 +1,39 @@
+<html>
+
+{% if is_post %}
+<h1>Data submittted sucessfully</h1>
+
+<p>
+    College name is:{{college}}
+</p>
+{% else %}
+
+<form action method="POST">
+    {{form.as_p}}
+    <button type="submit">submit</button>
+    {% csrf_token %}
+</form>
+<script>
+    const college_name=document.getElementById('college_name');
+    const othercollege=document.getElementById('other_college');
+    const label=document.createElement('label');
+    label.textContent='Enter your college name manually';
+
+    function toggleothercollege(){
+        if(college_name.value==='others'){
+            othercollege.type='text';
+            othercollege.before(document.createElement('br'));
+            othercollege.before(label);
+            othercollege.required=true;
+        }else{
+            othercollege.required=false;
+            othercollege.type='hidden'
+            if(label)
+                label.remove();
+        }
+    }
+    college_name.addEventListener('change',toggleothercollege);
+    toggleothercollege();
+</script>
+{% endif %}
+</html>
