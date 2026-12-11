@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Form Page</title>
+        <link rel="stylesheet" href="{% static 'css/style.css' %}">
+        {% comment %} <script src="{% static 'js/animations.js' %}" defer></script> {% endcomment %}
+        <script type="module" src="{% static 'js/animations.js' %}"></script>
+    </head>
+    <body>
+        {% comment %} <h1 style="text-align: center;">This is the Form page project</h1> {% endcomment %}
+
+        {% if is_post %}
+        <h1>Form Validation Sucessfully</h1>
+        {% for key,value in data.items %}
+        <p>{{key}} : {{value}}</p>
+        {% endfor %}
+
+        {% else %}
+        <h1>Form Page</h1>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button type="submit">Submit</button>
+        </form>
+
+        {% endif %}
+        
+
+    </body>
+</html>
