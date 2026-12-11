@@ -71,56 +71,56 @@ This repository contains multiple independent Django projects, organized as I pr
 
 Project Structure
 
-DjangoProject/
+DjangoProject/</br>
 │
 ├── Django2/
-│   └── oneproject/
+│   └── oneproject/</br>
 │
-├── firstProject/
-├── thirdProject/
-├── fourthproject/
-├── fifthproject/
-├── sixthproject/
-├── seventhproject/
-├── eightproject/
-├── ninthproject/
-├── Tenthproject/
-├── eleventhproject/
-├── twelfthproject/
-├── thirteenthproject/
-├── fourteenthproject/
-├── fifteenthproject/
-├── sixteenthproject/
+├── firstProject/</br>
+├── thirdProject/</br>
+├── fourthproject/</br>
+├── fifthproject/</br>
+├── sixthproject/</br>
+├── seventhproject/</br>
+├── eightproject/</br>
+├── ninthproject/</br>
+├── Tenthproject/</br>
+├── eleventhproject/</br>
+├── twelfthproject/</br>
+├── thirteenthproject/</br>
+├── fourteenthproject/</br>
+├── fifteenthproject/</br>
+├── sixteenthproject/</br>
 │
-├── Seventeenthproject/
+├── Seventeenthproject/</br>
 │   │
-│   ├── Seventeenthproject/
-│   │   ├── __init__.py
-│   │   ├── settings.py
-│   │   ├── urls.py
-│   │   ├── asgi.py
-│   │   └── wsgi.py
+│   ├── Seventeenthproject/</br>
+│   │   ├── __init__.py</br>
+│   │   ├── settings.py</br>
+│   │   ├── urls.py</br>
+│   │   ├── asgi.py</br>
+│   │   └── wsgi.py</br>
 │   │
-│   ├── form_validation/
-│   │   ├── __init__.py
-│   │   ├── admin.py
-│   │   ├── apps.py
-│   │   ├── forms.py
-│   │   ├── models.py
-│   │   ├── tests.py
-│   │   ├── urls.py
-│   │   ├── views.py
+│   ├── form_validation/</br>
+│   │   ├── __init__.py</br>
+│   │   ├── admin.py</br>
+│   │   ├── apps.py</br>
+│   │   ├── forms.py</br>
+│   │   ├── models.py</br>
+│   │   ├── tests.py</br>
+│   │   ├── urls.py</br>
+│   │   ├── views.py</br>
 │   │   │
-│   │   ├── migrations/
-│   │   ├── static/
-│   │   │   ├── css/
-│   │   │   └── js/
+│   │   ├── migrations/</br>
+│   │   ├── static/</br>
+│   │   │   ├── css/</br>
+│   │   │   └── js/</br>
 │   │   │
-│   │   └── templates/
-│   │       └── index.html
+│   │   └── templates/</br>
+│   │       └── index.html</br>
 │   │
-│   ├── manage.py
-│   └── .gitignore
+│   ├── manage.py</br>
+│   └── .gitignore</br>
 │
 └── README.md
 
